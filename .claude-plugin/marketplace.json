@@ -1,0 +1,14 @@
+{
+  "name": "renan-cunha-skills",
+  "owner": { "name": "Renan Cunha" },
+  "description": "Skills for coding agents. Each one is a folder under skills/ that Claude Code, Codex and other tools that read SKILL.md can use.",
+  "plugins": [
+    {
+      "name": "course-maker",
+      "description": "Make a full self-study course on any subject as a web page that works like Math Academy: a map of topics, lessons with worked examples and practice, spaced reviews, quizzes, a placement test, and progress that is saved.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/course-maker"]
+    }
+  ]
+}

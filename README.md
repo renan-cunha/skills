@@ -1,0 +1,102 @@
+# Skills
+
+Skills for coding agents. Each one is a folder under `skills/` with a `SKILL.md`, the open format that Claude Code, OpenAI's Codex and ChatGPT read.
+
+| Skill | What it does |
+|---|---|
+| [course-maker](skills/course-maker/) | Makes a full self-study course on any subject, as a web page that works like Math Academy |
+
+## course-maker
+
+You name a subject, an exam syllabus, a book or your own notes. The agent researches how the subject is best taught, draws a map of topics and their prerequisites, writes the lessons and checks them, and builds a web page to study from.
+
+![The home screen of a course: the study streak and today's tasks](docs/home.png)
+
+The page has:
+
+- **A map of topics with prerequisites.** A topic opens only when what it needs is learned.
+- **Lessons of three or four steps.** Each step is a worked example, then practice with five-option questions. Each wrong option comes from a likely mistake, and the solution names it.
+- **Spaced reviews, timed quizzes and mixed problems,** scheduled by the page.
+- **A placement test** that settles several topics with each answer, so a student who knows part of the course skips it.
+- **XP, a study streak and a 25-minute timer.**
+- **A graph of the whole course,** and a log of what was done each day with the wrong answers.
+- **One HTML file that works offline,** on a phone as well.
+
+![A lesson: a worked example before the practice](docs/lesson.png)
+
+The skill holds the page's code (the "engine"), the tools that build and check a course, and the writing method. A new course only needs its content. `skills/course-maker/examples/git-basics/` is a small complete course to look at.
+
+### What it needs
+
+- An agent that can read and write files and run a shell.
+- Node.js 18 or newer, for the build and the checks.
+- Google Chrome or Chromium, for the check that clicks through the built page (`walk.sh`).
+
+### Install
+
+**Claude Code**, as a plugin:
+
+```
+/plugin marketplace add renan-cunha/skills
+/plugin install course-maker@renan-cunha-skills
+```
+
+or by copying the folder:
+
+```
+git clone https://github.com/renan-cunha/skills
+cp -R skills/skills/course-maker ~/.claude/skills/
+```
+
+**Codex** (OpenAI's coding agent):
+
+```
+git clone https://github.com/renan-cunha/skills
+mkdir -p ~/.agents/skills
+cp -R skills/skills/course-maker ~/.agents/skills/
+```
+
+Restart Codex if the skill does not show up. To use it in one repository only, copy it to `.agents/skills/` in that repository.
+
+**ChatGPT** (the app), on a plan that has Skills:
+
+```
+git clone https://github.com/renan-cunha/skills
+cd skills/skills && zip -r course-maker.zip course-maker
+```
+
+Then, in ChatGPT, open Skills, choose to add one, and upload `course-maker.zip` from your computer. The build and the checks are Node.js scripts, so the course can only be built where ChatGPT can run them. Codex is the surer way to use this skill with a ChatGPT account.
+
+**Any other agent that reads `SKILL.md`:** copy `skills/course-maker/` to where that agent looks for skills.
+
+### Use
+
+Ask for a course in your own words:
+
+> Make a course on SQL joins for someone who knows basic SELECT.
+
+> Turn this syllabus into a course I can study from. I have two months.
+
+The agent settles four things with you first (what the course covers, who studies it, the language, where the files go), shows you the map and then one lesson before it writes the rest.
+
+### Where the course is published
+
+| Where | Progress | Works in |
+|---|---|---|
+| A Claude Artifact | Saved per person on the server: the phone and the computer show the same. The person who shared the course sees each student's log | Claude Code |
+| Any static host (GitHub Pages, Netlify, your own server) | Saved in the browser that opens the page | Any agent |
+| The offline HTML file | Saved in the browser that opens the file | Any agent |
+
+### What was tested
+
+The skill was written and used in Claude Code, where three courses of 41, 114 and 155 topics were made with it. The tools and the example course run with plain Node.js and Chrome. The Codex and ChatGPT installs follow those products' documentation and were not tried.
+
+### Notes
+
+- The page's look and study rules are settled defaults, listed with their reasons in `skills/course-maker/references/preferences.md`. Change them in your own copy.
+- The page's texts come in English and Brazilian Portuguese. Another language is one more file in `engine/lang/`.
+- This project is not affiliated with Math Academy. It follows publicly described ideas of how that product teaches: mastery learning, spaced repetition, and a graph of prerequisites.
+
+## License
+
+MIT, in [LICENSE](LICENSE). The page uses the Source Sans 3 typeface, © Adobe, under the SIL Open Font License, in [skills/course-maker/engine/fonts/OFL.txt](skills/course-maker/engine/fonts/OFL.txt).
