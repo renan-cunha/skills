@@ -1,0 +1,16 @@
+provider,model,name,api_id,input,cached,output,top_effort,top_usd,eci,eci_low,eci_high,rli,rli_effort,rli_usd,rli_source
+claude,haiku,Claude Haiku 5.5,claude-haiku-5-5,0.1,0.01,0.5,max,2.2806,160.05,157.97,162.32,,,,
+claude,sonnet,Claude Sonnet 5.6,claude-sonnet-5-6,2,0.1,10,max,7.8184,,,,,,,
+claude,opus,Claude Opus 5.6,claude-opus-5-6,4,0.2,20,max,11.3711,,,,52.9,max,11.3711,Claude Opus 5.6 system card p. 249
+claude,fable,Claude Fable 5.2,claude-fable-5-2,8,0.2,40,max,32.6296,172.11,168.85,175.93,41.25,high,11.0031,labs.scale.com
+openai,gpt-6-luna,GPT-6 Luna,gpt-6-luna,0.1,0.01,0.5,max,0.2696,156.81,155.05,158.75,,,,
+openai,gpt-6.1-terra,GPT-6.1 Terra,gpt-6.1-terra,1,0.05,5,max,1.0824,167.51,164.66,170.75,,,,
+openai,gpt-6.1-sol,GPT-6.1 Sol,gpt-6.1-sol,2,0.1,10,max,,168.02,165.2,171.22,,,,
+openai,gpt-6.2-sol,GPT-6.2 Sol,gpt-6.2-sol,2,0.1,10,max,1.1421,169.37,166.35,172.78,,,,
+openai,gpt-6.2-astra,GPT-6.2 Astra,gpt-6.2-astra,8,0.4,40,max,,171.07,167.85,174.76,,,,
+openai,gpt-6.3-astra,GPT-6.3 Astra,gpt-6.3-astra,8,0.4,40,max,8.0647,174.75,170.83,179.36,,,,
+gemini,gemini-3.1-flash-lite,Gemini 3.1 Flash-Lite,gemini-3.1-flash-lite,0.25,0.025,1.5,as tested,,144.29,142.35,146.17,,,,
+gemini,gemini-3.5-flash-lite,Gemini 3.5 Flash-Lite,gemini-3.5-flash-lite,0.3,0.03,2.5,as tested,,145.57,143.95,147.2,,,,
+gemini,gemini-4-hydrogen,Gemini 4 Hydrogen,gemini-4-hydrogen,1.5,0.075,7.5,xhigh,3.6061,165.64,163.1,168.57,15.00,,3.6061,labs.scale.com
+gemini,gemini-4-neon,Gemini 4 Neon,gemini-4-neon,3,0.15,15,xhigh,7.5210,170.9,167.74,174.39,23.33,,7.5210,labs.scale.com
+gemini,gemini-4-carbon,Gemini 4 Carbon,gemini-4-carbon,4,0.2,20,high,8.7998,169.62,166.61,172.99,20.00,,8.7998,labs.scale.com

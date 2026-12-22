@@ -1,0 +1,3 @@
+interface:
+  display_name: "All Model Router"
+  short_description: "Pick a model across Claude, OpenAI and Gemini by cost and score"

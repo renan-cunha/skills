@@ -5,6 +5,8 @@ Skills for coding agents. Each one is a folder under `skills/` with a `SKILL.md`
 | Skill | What it does |
 |---|---|
 | [course-maker](skills/course-maker/) | Makes a full self-study course on any subject, as a web page that works like Math Academy |
+| [claude-model-router](skills/claude-model-router/) | Picks the Claude model and effort for each Claude Code subagent |
+| [all-model-router](skills/all-model-router/) | Picks the provider, model and effort for a worker across Claude, OpenAI and Gemini |
 
 ## course-maker
 
@@ -96,6 +98,40 @@ The skill was written and used in Claude Code, where three courses of 41, 114 an
 - The page's look and study rules are settled defaults, listed with their reasons in `skills/course-maker/references/preferences.md`. Change them in your own copy.
 - The page's texts come in English and Brazilian Portuguese. Another language is one more file in `engine/lang/`.
 - This project is not affiliated with Math Academy. It follows publicly described ideas of how that product teaches: mastery learning, spaced repetition, and a graph of prerequisites.
+
+## claude-model-router and all-model-router
+
+Both skills choose a model and an effort level before an agent hands work to another one, by price against benchmark. Each has a ladder from mechanical work to the hardest long tasks, rules for special cases, and a file with the evidence and its sources.
+
+- **claude-model-router** covers the Claude models, for subagents in Claude Code.
+- **all-model-router** compares Claude, OpenAI and Gemini on the same scales, and has the commands to start a worker on each. It also mentions `chatgpt-model-router` and `gemini-model-router`, which are not in this repository. It works without them.
+
+The numbers are a snapshot of 2026-12-21. Models and prices change often, so check the date before relying on a pick. `all-model-router` has scripts (Python 3, no packages) that read the source pages again and recompute the comparisons.
+
+### Install
+
+**Claude Code**, as plugins:
+
+```
+/plugin marketplace add renan-cunha/skills
+/plugin install subagent-model-router@renan-cunha-skills
+/plugin install all-model-router@renan-cunha-skills
+```
+
+The plugin `subagent-model-router` holds the skill `claude-model-router`, because plugin names cannot start with `claude-`.
+
+or by copying the folders:
+
+```
+git clone https://github.com/renan-cunha/skills
+cp -R skills/skills/claude-model-router skills/skills/all-model-router ~/.claude/skills/
+```
+
+**Codex:** copy `all-model-router` to `~/.agents/skills/` in the same way.
+
+To have Claude Code use the router before every subagent, add a line to your `CLAUDE.md`:
+
+> Before each Agent call, follow the `claude-model-router` skill. Pass an explicit `model` and `effort`.
 
 ## License
 

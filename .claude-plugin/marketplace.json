@@ -9,6 +9,20 @@
       "source": "./",
       "strict": false,
       "skills": ["./skills/course-maker"]
+    },
+    {
+      "name": "subagent-model-router",
+      "description": "Pick the Claude model and effort level for each Claude Code subagent, by price against benchmark.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/claude-model-router"]
+    },
+    {
+      "name": "all-model-router",
+      "description": "Pick the provider, model and effort for a worker across Claude, OpenAI and Gemini, by price against benchmark.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/all-model-router"]
     }
   ]
 }
