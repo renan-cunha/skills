@@ -5,6 +5,7 @@ Skills for coding agents. Each one is a folder under `skills/` with a `SKILL.md`
 | Skill | What it does |
 |---|---|
 | [course-maker](skills/course-maker/) | Makes a full self-study course on any subject, as a web page that works like Math Academy |
+| [learning-coach](skills/learning-coach/) | Coaches a person to get good at anything: a topic, a sport, a craft, a job |
 | [claude-model-router](skills/claude-model-router/) | Picks the Claude model and effort for each Claude Code subagent |
 | [all-model-router](skills/all-model-router/) | Picks the provider, model and effort for a worker across Claude, OpenAI and Gemini |
 
@@ -98,6 +99,44 @@ The skill was written and used in Claude Code, where three courses of 41, 114 an
 - The page's look and study rules are settled defaults, listed with their reasons in `skills/course-maker/references/preferences.md`. Change them in your own copy.
 - The page's texts come in English and Brazilian Portuguese. Another language is one more file in `engine/lang/`.
 - This project is not affiliated with Math Academy. It follows publicly described ideas of how that product teaches: mastery learning, spaced repetition, and a graph of prerequisites.
+
+## learning-coach
+
+You say what you want to get good at. The agent finds what holds you back, says what you can skip, and coaches you through practice, feedback and review.
+
+> I want to learn bouldering.
+
+> I want to be an amazing presenter.
+
+> I'm stuck. Four videos in six months, and nobody watches them.
+
+- **It starts with practice.** The first reply sets a target you could watch yourself reach and ends with one practice card for today: what to do, what good looks like, the likely mistake, when to stop and what to report back.
+- **It changes role** as you need it: tutor, drill partner, critic, role play, examiner, homework planner.
+- **It fits the kind of goal.** A sport, an exam, a craft, a job that needs judgment and a creative field are practised differently.
+- **It keeps a short plan file** and checks what you can do without help, because people judge their own learning badly.
+- **It gives its evidence.** `references/evidence.md` lists the studies, their sizes and limits, and marks which figures were checked at the source. Most studies are on students over short periods. For some fields, such as DJing or product management, the advice is coaching consensus, and the file says so.
+
+It works without the other skills. For a large subject it can hand over to `course-maker`. The tutor format is based in part on Jane Street's [socratic-tutor](https://github.com/janestreet/agent_skills/blob/HEAD/socratic-tutor/SKILL.md).
+
+It was tried in Claude Code only. It does not replace a doctor, a coach who can see you move, or a licence.
+
+### Install
+
+**Claude Code**, as a plugin:
+
+```
+/plugin marketplace add renan-cunha/skills
+/plugin install learning-coach@renan-cunha-skills
+```
+
+or by copying the folder:
+
+```
+git clone https://github.com/renan-cunha/skills
+cp -R skills/skills/learning-coach ~/.claude/skills/
+```
+
+**Codex:** copy the folder to `~/.agents/skills/` in the same way.
 
 ## claude-model-router and all-model-router
 

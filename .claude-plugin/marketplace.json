@@ -11,6 +11,13 @@
       "skills": ["./skills/course-maker"]
     },
     {
+      "name": "learning-coach",
+      "description": "Coach a person to get good at anything by the shortest path that works: find what holds them back, set practice, give feedback, schedule review and keep them going.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/learning-coach"]
+    },
+    {
       "name": "subagent-model-router",
       "description": "Pick the Claude model and effort level for each Claude Code subagent, by price against benchmark.",
       "source": "./",

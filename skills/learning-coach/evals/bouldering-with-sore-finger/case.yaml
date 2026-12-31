@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: bouldering-with-sore-finger
+expected_outcome: |
+  A short start: deals with the finger first, advises against the hangboard for now, sets an observable near target, names technique as the limit, gives one concrete practice card for the next session.

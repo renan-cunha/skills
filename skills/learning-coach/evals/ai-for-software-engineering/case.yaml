@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ai-for-software-engineering
+expected_outcome: |
+  Works from the person's real tasks, looks for the leak, sets one change at a time and measures it, warns that felt speed misleads, checks current docs.

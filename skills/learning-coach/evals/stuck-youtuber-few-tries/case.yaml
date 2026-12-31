@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stuck-youtuber-few-tries
+expected_outcome: |
+  Answers the camera and course question first, names slow finishing and too few tries as the limit, makes the videos smaller with a finish date, and sets a target the person controls.

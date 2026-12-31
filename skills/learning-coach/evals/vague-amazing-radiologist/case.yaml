@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vague-amazing-radiologist
+expected_outcome: |
+  Does not dump a syllabus. States the formal route, finds out where the person is on it, still gives something useful to do now, and centres on cases with answers and logging misses.
